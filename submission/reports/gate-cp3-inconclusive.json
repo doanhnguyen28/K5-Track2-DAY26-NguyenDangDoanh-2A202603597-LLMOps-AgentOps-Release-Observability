@@ -1,0 +1,9 @@
+{
+  "decision": "INCONCLUSIVE",
+  "policy_version": "gate-v1",
+  "checks": [],
+  "reasons": [
+    "Chưa đủ bằng chứng -> không được coi là PASS",
+    "candidate: n=10 < min_samples=15"
+  ]
+}

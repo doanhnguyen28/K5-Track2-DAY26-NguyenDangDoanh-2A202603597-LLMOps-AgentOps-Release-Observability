@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T12:18:40+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:3d2737034c8a6772",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: thêm luật priority P1/P2/P3 và luật escalate rõ ràng + ví dụ mẫu để sửa điểm yếu priority_acc 60% / escalate_acc 60% của v1 (giữ logix-mini, temperature 0.2)",
+      "created_at": "2026-12-12T12:19:12+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:d7460aa88a5f8f2f",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Giảm chi phí output token theo yêu cầu tài chính",
+      "created_at": "2026-12-12T12:19:27+00:00",
+      "langfuse_version": 3
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T12:18:41+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T12:19:18+00:00",
+      "reason": "rel-b34c033415: gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T12:19:33+00:00",
+      "reason": "rel-8da445c6b2: override emergency-promotion-v1 (INC-2612): Sales yêu cầu lên hotfix giảm chi phí output token ngay trong tối nay"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T12:19:38+00:00",
+      "reason": "rollback: Hotfix max_tokens=40 cắt cụt JSON: json_valid 0%, score 0% trên production (INC-2612)"
+    }
+  ]
+}
