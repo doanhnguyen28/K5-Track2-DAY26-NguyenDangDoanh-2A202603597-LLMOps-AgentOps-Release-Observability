@@ -4,7 +4,7 @@
 
 - Họ tên: Nguyễn Đăng Doanh
 - MSSV (trùng `student.yaml`): 2A202603597
-- Link repository: ⟨https://github.com/doanhnguyen28/K5-Track2-DAY26-NguyenDangDoanh-2A202603597-LLMOps-AgentOps-Release-Observability⟩
+- Link repository: https://github.com/doanhnguyen28/K5-Track2-DAY26-NguyenDangDoanh-2A202603597-LLMOps-AgentOps-Release-Observability
 - Dataset version (in ra khi chạy `eval`): `ds-a37272b76e` (20 ticket, 10 ticket cần `lookup_order`); dữ liệu cao điểm: `ds-0057f7169d`
 
 ## 2. CP1 — Trace agent ADK
