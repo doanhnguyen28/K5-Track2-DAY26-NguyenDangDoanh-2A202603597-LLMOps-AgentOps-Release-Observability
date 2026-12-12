@@ -1,0 +1,38 @@
+﻿> python src/run.py release --candidate release/bundles/v2.yaml --judge-timeout 0.3
+baseline : n=20 (chấm 14, coverage 70.0%) | score 71.4% [cat 92.9%, pri 64.3%, esc 57.1%] | json_valid 100.0% | tool_err 0.0% | p95 1062 ms | cost/item $0.000064
+candidate: n=20 (chấm 14, coverage 70.0%) | score 92.9% [cat 100.0%, pri 92.9%, esc 85.7%] | json_valid 100.0% | tool_err 0.0% | p95 1134 ms | cost/item $0.000092
+
+GATE (gate-v1): INCONCLUSIVE
+  - Chưa đủ bằng chứng -> không được coi là PASS
+  - baseline: judge_coverage=0.700 < min_judge_coverage=0.9
+  - candidate: judge_coverage=0.700 < min_judge_coverage=0.9
+
+=> PAUSED | release rel-7fbafb180c | candidate v2 | production hiện tại: v1
+   evidence: {'baseline': 'submission/reports/rel-7fbafb180c-baseline.json', 'candidate': 'submission/reports/rel-7fbafb180c-candidate.json', 'gate': 'submission/reports/rel-7fbafb180c-gate.json'}
+(exit code 0)
+
+> python src/run.py release --candidate release/bundles/v2.yaml
+baseline : n=20 (chấm 20, coverage 100.0%) | score 70.0% [cat 90.0%, pri 60.0%, esc 60.0%] | json_valid 100.0% | tool_err 0.0% | p95 1062 ms | cost/item $0.000064
+candidate: n=20 (chấm 20, coverage 100.0%) | score 91.7% [cat 95.0%, pri 90.0%, esc 90.0%] | json_valid 100.0% | tool_err 0.0% | p95 1134 ms | cost/item $0.000092
+
+GATE (gate-v1): PASS
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [OK ] score_drop              -0.2167 <= 0.02
+  [OK ] p95_latency_ratio        1.0678 <= 1.3
+  [OK ] cost_ratio               1.4375 <= 2.0
+
+=> PROMOTED | release rel-b34c033415 | candidate v2 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-b34c033415-baseline.json', 'candidate': 'submission/reports/rel-b34c033415-candidate.json', 'gate': 'submission/reports/rel-b34c033415-gate.json'}
+(exit code 0)
+
+> python src/run.py status
+production -> v2 sha256:3d2737034c8a6772 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:3d2737034c8a6772 logix-mini release/bundles/v2.yaml | v2: thêm luật priority P1/P2/P3 và luật escalate rõ ràng + ví dụ mẫu để sửa điểm yếu priority_acc 60% / escalate_acc 60% của v1 (giữ logix-mini, temperature 0.2) <- production
+
+Audit gần nhất:
+  2026-12-12T12:19:12+00:00 rel-7fbafb180c INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T12:19:18+00:00 rel-b34c033415 PASS         promoted           v2 -> production v2
+(exit code 0)
+

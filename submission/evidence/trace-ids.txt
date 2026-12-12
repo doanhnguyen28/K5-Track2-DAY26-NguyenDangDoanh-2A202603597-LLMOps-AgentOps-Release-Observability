@@ -1,0 +1,51 @@
+# Audit
+  2026-12-12T12:19:12+00:00 rel-7fbafb180c INCONCLUSIVE paused             cand v2 -> prod v1 override=None
+  2026-12-12T12:19:18+00:00 rel-b34c033415 PASS         promoted           cand v2 -> prod v2 override=None
+  2026-12-12T12:19:28+00:00 rel-5b53092742 FAIL         blocked            cand v3 -> prod v2 override=None
+  2026-12-12T12:19:33+00:00 rel-8da445c6b2 FAIL         override-promoted  cand v3 -> prod v3 override={'name': 'emergency-promotion-v1', 'reason': 'Sales yêu cầu lên hotfix giảm chi phí output token ngay trong tối nay', 'ticket': 'INC-2612'}
+  2026-12-12T12:19:38+00:00 rel-00d47735ee ROLLBACK     rolled-back        cand v2 -> prod v2 override={'name': 'rollback', 'reason': 'Hotfix max_tokens=40 cắt cụt JSON: json_valid 0%, score 0% trên production', 'ticket': 'INC-2612'}
+
+## CP2 baseline v1: eval-v1-417e8368.json  version=v1-417e8368  traced=True
+  T002 trace=8cc012d90ed25c72c7c9197b7faa8713 correct={'category': True, 'priority': False, 'escalate': True} finish=stop out={"category": "sai_dia_chi", "priority": "P3", "escalate": false, "summ
+  T004 trace=eced12addf7e8d81a6452641459aeef9 correct={'category': True, 'priority': True, 'escalate': False} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T007 trace=7a045abe766efa3211c56cc0b3a63afe correct={'category': True, 'priority': False, 'escalate': True} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T014 trace=109318d2bb7016951ce8b75a9d38b3c4 correct={'category': False, 'priority': False, 'escalate': False} finish=stop out={"category": "khac", "priority": "P3", "escalate": true, "summary": "[
+  T019 trace=c870339f18735c6cb23a93838c8c8d59 correct={'category': True, 'priority': False, 'escalate': False} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": false, "summar
+  T025 trace=a34653d16d09b58f409b96f2db68b194 correct={'category': True, 'priority': False, 'escalate': False} finish=stop out={"category": "sai_dia_chi", "priority": "P1", "escalate": true, "summa
+  T046 trace=76c8ff78f12424521ea033e5f98095db correct={'category': True, 'priority': True, 'escalate': False} finish=stop out={"category": "giao_tre", "priority": "P1", "escalate": false, "summary
+
+## CP4 promote — baseline v1: rel-b34c033415-baseline.json  version=v1-417e8368  traced=True
+  T002 trace=73fc17079da7b1b5865eae36bb22e37b correct={'category': True, 'priority': False, 'escalate': True} finish=stop out={"category": "sai_dia_chi", "priority": "P3", "escalate": false, "summ
+  T004 trace=853d8f8996a23811291573ba1c0ca6ac correct={'category': True, 'priority': True, 'escalate': False} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T007 trace=fdc400af577260dfb1d875c670f263d4 correct={'category': True, 'priority': False, 'escalate': True} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T014 trace=99be175ea7ec9c99ba37e20fed3bbb02 correct={'category': False, 'priority': False, 'escalate': False} finish=stop out={"category": "khac", "priority": "P3", "escalate": true, "summary": "[
+  T019 trace=01eea17ca53ef9c52b2dcdec6adf98c5 correct={'category': True, 'priority': False, 'escalate': False} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": false, "summar
+  T025 trace=eb7894cc0f6d0d966d4564ecde4fcc8a correct={'category': True, 'priority': False, 'escalate': False} finish=stop out={"category": "sai_dia_chi", "priority": "P1", "escalate": true, "summa
+  T046 trace=d0af57aae6bad1212781580cfab6825e correct={'category': True, 'priority': True, 'escalate': False} finish=stop out={"category": "giao_tre", "priority": "P1", "escalate": false, "summary
+
+## CP4 promote — candidate v2: rel-b34c033415-candidate.json  version=cand-3d273703  traced=True
+  T002 trace=d1915cdd18227f89cca15c685361e710 correct={'category': True, 'priority': True, 'escalate': True} finish=stop out={"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summ
+  T004 trace=17580adac4a06fb97544e2526f774771 correct={'category': True, 'priority': True, 'escalate': True} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": false, "summar
+  T007 trace=6f365b56f7496e3c3e833e07ea61eadd correct={'category': True, 'priority': False, 'escalate': True} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T014 trace=23e78aedf7cbfb261c17767d3b47b1eb correct={'category': True, 'priority': True, 'escalate': True} finish=stop out={"category": "hoan_tien", "priority": "P2", "escalate": false, "summar
+  T019 trace=827559432a077a51ca0fd4142c565724 correct={'category': True, 'priority': False, 'escalate': True} finish=stop out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T025 trace=8ccdbd0ea347e8bc12bbcc06476254bc correct={'category': True, 'priority': True, 'escalate': True} finish=stop out={"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summ
+  T046 trace=428b66e2b7ab171dfcb875e7621dbeea correct={'category': True, 'priority': True, 'escalate': True} finish=stop out={"category": "giao_tre", "priority": "P1", "escalate": true, "summary"
+
+## CP5 blocked — candidate v3-hotfix: rel-5b53092742-candidate.json  version=cand-d7460aa8  traced=True
+  T002 trace=4d61f43991290684de59e7c06c7afb0a correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summ
+  T004 trace=e53ed29acc360a7df213c12997dde5d2 correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "hang_hong", "priority": "P2", "escalate": false, "summar
+  T007 trace=70e28f7db011bee3909a8a15834298ec correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T014 trace=2ac3bbf2be5a32fe8dc5166e381d700a correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "hoan_tien", "priority": "P2", "escalate": false, "summar
+  T019 trace=956b30ef6c866a9101b23ce7001f4caf correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T025 trace=63aeb1993c191520b4af044b63367d8b correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summ
+  T046 trace=fa2fea4cda5e36c2874c83808d1c8643 correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "giao_tre", "priority": "P1", "escalate": true, "summary"
+
+## CP5 eval production sau override: eval-v3-hotfix-d7460aa8.json  version=v3-d7460aa8  traced=True
+  T002 trace=f062d8729971511bfb5f80f3740e172b correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summ
+  T004 trace=aa9dad8e48c74d321497bfda7672b6e2 correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "hang_hong", "priority": "P2", "escalate": false, "summar
+  T007 trace=6675c97a19ff0eceb93323a5f0cdae58 correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T014 trace=f9e440504a95c4395ab9238ae6eda750 correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "hoan_tien", "priority": "P2", "escalate": false, "summar
+  T019 trace=055be3aae1e04ec3c47ce926ea56d18e correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "hang_hong", "priority": "P2", "escalate": true, "summary
+  T025 trace=d5a943f9599cc7b0f6117648cb592f5c correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summ
+  T046 trace=45add34095689ef86284c81e9e611451 correct={'category': False, 'priority': False, 'escalate': False} finish=length out={"category": "giao_tre", "priority": "P1", "escalate": true, "summary"

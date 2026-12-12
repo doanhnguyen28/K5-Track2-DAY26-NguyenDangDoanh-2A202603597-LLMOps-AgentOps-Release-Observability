@@ -1,0 +1,4 @@
+﻿5faee97737b8e9497f27cfc0948c1a0a 2026-12-12T12:18:12.105Z ['CHAIN:invocation [hello_app]', 'SPAN:adk-request', 'AGENT:agent_run [hello_agent]', 'GENERATION:call_llm', 'TOOL:say_hello', 'GENERATION:call_llm']
+ee9d3479daf6ad3d81362e34c0d11819 2026-12-12T12:18:04.489Z ['CHAIN:invocation [hello_app]', 'CHAIN:invoke_workflow research_pipeline', 'AGENT:agent_run [researcher]', 'GENERATION:call_llm', 'AGENT:agent_run [writer]', 'GENERATION:call_llm']
+fdae3ce5c0a90166b4071167ab0a16dd 2026-12-12T12:18:01.402Z ['CHAIN:invocation [hello_app]', 'AGENT:agent_run [hello_agent]', 'GENERATION:call_llm', 'TOOL:say_hello', 'GENERATION:call_llm']
+7397b9f55afa6629c09e7920f41268f7 2026-12-12T12:17:56.348Z ['CHAIN:invocation [hello_app]', 'AGENT:agent_run [hello_agent]', 'GENERATION:call_llm', 'TOOL:say_hello', 'GENERATION:call_llm']
