@@ -106,7 +106,7 @@ Cài đặt `decide` (`src/lab/gate.py`): (1) kiểm bằng chứng cho **cả**
 - **Release `paused` và `promoted`** (log `submission/evidence/cp4-release.txt`):
   - `release --candidate release/bundles/v2.yaml --judge-timeout 0.3` → **PAUSED**, release `rel-7fbafb180c` (19:19:12 GMT+7): gate INCONCLUSIVE vì `baseline: judge_coverage=0.700 < 0.9` và `candidate: judge_coverage=0.700 < 0.9`; production giữ v1. v2 vẫn được register thành **v2** (bất biến).
   - `release --candidate release/bundles/v2.yaml` → **PROMOTED**, release `rel-b34c033415` (19:19:18 GMT+7): gate PASS (5/5 check), production → v2. Evidence: `submission/reports/rel-b34c033415-{baseline,candidate,gate}.json`.
-- **Link PR có check `eval-gate` xanh:** ⟨link PR v2⟩ — ảnh `submission/evidence/cp4-pr-green.png` (log local tương đương: `submission/evidence/cp4-ci-v2.txt`, gate PASS exit 0).
+- **Link PR có check `eval-gate` xanh:** PR #1 https://github.com/doanhnguyen28/K5-Track2-DAY26-NguyenDangDoanh-2A202603597-LLMOps-AgentOps-Release-Observability/pull/1 (thêm `v2.yaml`); lượt chạy `eval-gate` **success**: https://github.com/doanhnguyen28/K5-Track2-DAY26-NguyenDangDoanh-2A202603597-LLMOps-AgentOps-Release-Observability/actions/runs/48976929331 — ảnh `submission/evidence/cp4-pr-green.png` (log local tương đương: `submission/evidence/cp4-ci-v2.txt`, gate PASS exit 0).
 - **So sánh trace v1 và v2 trên cùng một ticket** (ảnh `submission/evidence/cp4-trace-v1-T025.png` và `cp4-trace-v2-T025.png`), lấy từ release promote:
   - T025 — v1 `eb7894cc0f6d0d966d4564ecde4fcc8a`: `{"category":"sai_dia_chi","priority":"P1","escalate":true}` (field_accuracy 0.33) → v2 `8ccdbd0ea347e8bc12bbcc06476254bc`: `{"priority":"P2","escalate":false}` (field_accuracy 1.0).
   - T014 — v1 `99be175ea7ec9c99ba37e20fed3bbb02`: `khac / P3 / true` (0/3) → v2 `23e78aedf7cbfb261c17767d3b47b1eb`: `hoan_tien / P2 / false` (3/3).
@@ -158,7 +158,7 @@ Thời gian production chạy bản lỗi (override → rollback): **~5 giây** 
   - Thêm check `finish_reason == "length"` rate ≤ 1% và kiểm `max_tokens ≥ p99 output_tokens` của baseline ngay khi đổi `params` → lỗi này bị bắt trước khi chạy eval.
   - Override cần 2 người duyệt, đi qua canary 5% có auto-abort khi json_valid < 95%.
   - Alert production theo version (Langfuse score `json_valid` trung bình theo `version`) để regression sau override được phát hiện trong vài phút chứ không phải hai ngày.
-- **Link PR có check `eval-gate` đỏ:** ⟨link PR v3-hotfix⟩ — ảnh `submission/evidence/cp5-pr-red.png` (log local `submission/evidence/cp5-hotfix.txt`: gate FAIL exit 1).
+- **Link PR có check `eval-gate` đỏ:** PR #2 https://github.com/doanhnguyen28/K5-Track2-DAY26-NguyenDangDoanh-2A202603597-LLMOps-AgentOps-Release-Observability/pull/2 (thêm `v3-hotfix.yaml`, không merge); lượt chạy `eval-gate` **failure** (`json_valid_rate` 0.0000 < 0.95, `score_drop` 0.9167 > 0.02, exit code 1): https://github.com/doanhnguyen28/K5-Track2-DAY26-NguyenDangDoanh-2A202603597-LLMOps-AgentOps-Release-Observability/actions/runs/48977968198 — ảnh `submission/evidence/cp5-pr-red.png` (log local `submission/evidence/cp5-hotfix.txt`: gate FAIL exit 1).
 
 ## 7. Bonus
 
